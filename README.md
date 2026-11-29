@@ -1,4 +1,8 @@
-# Make Web — 웹사이트 제작기
+# MOWE — 웹사이트 제작기
+
+**More and More, Make Our Website Easily**
+
+누구나 쉽고 자유롭게 웹사이트를 만들 수 있도록 돕는 웹사이트 제작 플랫폼입니다.
 
 브라우저에서 웹페이지를 시각적으로 구성하고 HTML/CSS로 내보내는 초기 편집기입니다.
 
