@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>Make Web — 웹사이트 제작기</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Make Web 홈">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span>make<span class="brand-light">web</span></span>
+        <span class="brand-divider"></span><span class="project-name">내 첫 번째 프로젝트</span>
+      </a>
+      <div class="top-center">
+        <span class="save-status"><i class="status-dot"></i><span id="saveStatus">모든 변경사항 저장됨</span></span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" id="undoBtn" title="실행 취소" aria-label="실행 취소">↶</button>
+        <button class="icon-button" id="redoBtn" title="다시 실행" aria-label="다시 실행">↷</button>
+        <span class="top-separator"></span>
+        <button class="button button-quiet" id="previewBtn"><span>◉</span> 미리보기</button>
+        <button class="button button-primary" id="publishBtn"><span>↑</span> 내보내기</button>
+        <button class="avatar" title="게스트 사용자">T</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="left-panel panel">
+        <div class="panel-tabs">
+          <button class="panel-tab active" data-left-tab="add">요소 추가</button>
+          <button class="panel-tab" data-left-tab="pages">페이지</button>
+          <button class="panel-tab" data-left-tab="layers">레이어</button>
+        </div>
+        <section class="left-view active" id="view-add">
+          <div class="panel-heading"><div><h2>요소</h2><p>원하는 요소를 캔버스로 끌어오세요.</p></div></div>
+          <label class="search-box"><span>⌕</span><input id="elementSearch" placeholder="요소 검색..." autocomplete="off"></label>
+          <div class="element-group">
+            <div class="group-title">기본 요소</div>
+            <div class="element-grid">
+              <button class="element-tile" data-add="text"><span class="tile-icon">T</span><span>텍스트</span></button>
+              <button class="element-tile" data-add="button"><span class="tile-icon button-icon">▰</span><span>버튼</span></button>
+              <button class="element-tile" data-add="image"><span class="tile-icon">▧</span><span>이미지</span></button>
+              <button class="element-tile" data-add="shape"><span class="tile-icon">□</span><span>도형</span></button>
+              <button class="element-tile" data-add="container"><span class="tile-icon">▣</span><span>컨테이너</span></button>
+              <button class="element-tile" data-add="link"><span class="tile-icon">↗</span><span>링크</span></button>
+            </div>
+          </div>
+          <div class="element-group">
+            <div class="group-title">입력 및 콘텐츠</div>
+            <div class="element-grid">
+              <button class="element-tile" data-add="input"><span class="tile-icon">▤</span><span>입력창</span></button>
+              <button class="element-tile" data-add="video"><span class="tile-icon">▷</span><span>동영상</span></button>
+              <button class="element-tile" data-add="divider"><span class="tile-icon">━</span><span>구분선</span></button>
+              <button class="element-tile" data-add="badge"><span class="tile-icon">✳</span><span>배지</span></button>
+            </div>
+          </div>
+          <div class="left-tip"><span class="tip-icon">✦</span><div><strong>빠른 팁</strong><p>요소를 선택한 뒤 캔버스에서 드래그하면 자유롭게 위치를 바꿀 수 있어요.</p></div></div>
+        </section>
+        <section class="left-view" id="view-pages">
+          <div class="panel-heading"><div><h2>페이지</h2><p>프로젝트의 페이지를 관리해요.</p></div><button class="small-add" id="addPageBtn">＋</button></div>
+          <div id="pageList" class="page-list"></div>
+        </section>
+        <section class="left-view" id="view-layers">
+          <div class="panel-heading"><div><h2>레이어</h2><p>요소의 순서와 선택을 관리해요.</p></div></div>
+          <div id="layerList" class="layer-list"></div>
+        </section>
+      </aside>
+
+      <section class="editor-area">
+        <div class="canvas-toolbar">
+          <div class="breadcrumb"><span class="crumb-muted">페이지</span><span class="crumb-slash">/</span><strong id="currentPageName">홈</strong></div>
+          <div class="canvas-tools">
+            <button class="tool-button active" id="selectTool" title="선택 도구">↖</button>
+            <span class="tool-divider"></span>
+            <button class="tool-button" data-zoom="out" title="축소">−</button>
+            <span class="zoom-label" id="zoomLabel">100%</span>
+            <button class="tool-button" data-zoom="in" title="확대">＋</button>
+            <span class="tool-divider"></span>
+            <button class="device-button active" data-device="desktop" title="데스크톱">▱</button>
+            <button class="device-button" data-device="tablet" title="태블릿">▯</button>
+            <button class="device-button" data-device="mobile" title="모바일">▯</button>
+          </div>
+          <div class="canvas-right"><span class="canvas-size" id="canvasSize">1440 × 900</span><button class="tool-button" id="fitBtn" title="화면에 맞추기">⤢</button></div>
+        </div>
+        <div class="canvas-viewport" id="canvasViewport">
+          <div class="canvas-stage" id="canvasStage">
+            <div class="artboard" id="artboard" data-device="desktop">
+              <div class="site-canvas" id="siteCanvas">
+                <div class="site-nav demo-el" data-id="welcome-nav" data-type="container" style="left:0;top:0;width:100%;height:76px;position:absolute;background:#ffffff;display:flex;align-items:center;padding:0 64px;box-sizing:border-box">
+                  <div class="nav-logo" style="font-size:20px;font-weight:800;color:#172033">studio<span style="color:#6478f5">.</span></div>
+                  <div style="margin-left:auto;display:flex;gap:28px;font-size:13px;color:#647084"><span>소개</span><span>서비스</span><span>문의</span></div>
+                  <div style="margin-left:28px;background:#172033;color:white;padding:11px 18px;border-radius:8px;font-size:12px;font-weight:700">시작하기</div>
+                </div>
+                <div class="demo-el" data-id="hero-title" data-type="text" style="position:absolute;left:110px;top:215px;width:600px;height:145px;font-size:58px;line-height:1.18;letter-spacing:-2.8px;font-weight:800;color:#172033">아이디어를 현실로<br><span style="color:#6478f5">만드는 공간.</span></div>
+                <div class="demo-el" data-id="hero-copy" data-type="text" style="position:absolute;left:114px;top:390px;width:470px;height:58px;font-size:16px;line-height:1.8;color:#778195">복잡한 과정은 줄이고, 당신의 가능성에 집중하세요.<br>더 나은 경험을 만드는 첫걸음.</div>
+                <div class="demo-el" data-id="hero-button" data-type="button" style="position:absolute;left:114px;top:490px;width:154px;height:52px;background:#6478f5;color:white;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;box-shadow:0 8px 20px #6478f533">프로젝트 시작하기</div>
+                <div class="demo-el" data-id="hero-card" data-type="container" style="position:absolute;left:790px;top:190px;width:500px;height:440px;border-radius:22px;background:linear-gradient(145deg,#e9edff,#d8defe);overflow:hidden">
+                  <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:#b9c4ff;left:100px;top:65px"></div>
+                  <div style="position:absolute;width:210px;height:270px;background:#fff;border-radius:16px;left:145px;top:90px;box-shadow:0 25px 60px #5967b333;transform:rotate(-7deg);padding:22px;box-sizing:border-box">
+                    <div style="height:9px;width:65px;border-radius:8px;background:#dce1f2;margin-bottom:20px"></div><div style="height:80px;border-radius:10px;background:linear-gradient(135deg,#8495f8,#c4ccff);margin-bottom:15px"></div><div style="height:8px;width:90%;background:#e8eaf2;border-radius:8px;margin-bottom:9px"></div><div style="height:8px;width:60%;background:#e8eaf2;border-radius:8px"></div><div style="height:28px;width:80px;border-radius:7px;background:#6478f5;margin-top:24px"></div>
+                  </div>
+                </div>
+                <div class="demo-el" data-id="bottom-note" data-type="text" style="position:absolute;left:114px;top:730px;width:500px;height:25px;color:#a0a8b7;font-size:12px;letter-spacing:1px">DESIGNED FOR WHAT'S NEXT · 2026</div>
+              </div>
+            </div>
+          </div>
+          <div class="canvas-empty-hint" id="emptyHint">요소를 추가하거나 캔버스에서 직접 선택해 보세요.</div>
+        </div>
+        <div class="bottom-bar">
+          <div class="bottom-left"><span class="keyboard-hint">⌘</span><span>+ 클릭으로 여러 요소 선택</span><span class="bottom-divider"></span><span id="selectionInfo">선택된 요소 없음</span></div>
+          <button class="code-toggle" id="codeToggle"><span>〈/〉</span> 코드 편집기 <span class="toggle-chevron">⌃</span></button>
+        </div>
+        <section class="code-panel" id="codePanel">
+          <div class="code-header">
+            <div class="code-tabs">
+              <button class="code-tab active" data-code-tab="html"><span class="code-dot html-dot"></span>HTML</button>
+              <button class="code-tab" data-code-tab="css"><span class="code-dot css-dot"></span>CSS</button>
+              <button class="code-tab" data-code-tab="js"><span class="code-dot js-dot"></span>JavaScript</button>
+            </div>
+            <div class="code-actions"><span id="codeMessage">화면과 코드가 연결되어 있어요.</span><button class="code-action" id="copyCodeBtn">복사</button><button class="code-action apply-code" id="applyCodeBtn">화면에 적용</button></div>
+          </div>
+          <textarea id="codeEditor" class="code-editor" spellcheck="false" aria-label="코드 편집기"></textarea>
+        </section>
+      </section>
+
+      <aside class="right-panel panel">
+        <div class="right-tabs"><button class="right-tab active" data-right-tab="design">디자인</button><button class="right-tab" data-right-tab="interactions">상호작용</button></div>
+        <div class="inspector-scroll" id="designInspector">
+          <div class="inspector-empty" id="inspectorEmpty"><div class="empty-icon">◇</div><strong>요소를 선택하세요</strong><p>캔버스에서 요소를 선택하면<br>속성을 편집할 수 있어요.</p></div>
+          <div id="inspectorContent" hidden>
+            <div class="selected-heading"><div><span class="selected-type" id="selectedType">TEXT</span><h2 id="selectedName">텍스트</h2></div><button class="more-button" id="deleteElementBtn" title="요소 삭제">⌫</button></div>
+            <div class="inspector-section">
+              <div class="section-heading">배치 <span class="section-chevron">⌃</span></div>
+              <div class="layout-mode"><button class="mode-choice active" data-layout="absolute">자유 배치</button><button class="mode-choice" data-layout="flow">반응형</button></div>
+              <div class="field-grid">
+                <label class="field"><span>X</span><div><input type="number" id="propX" step="1"><small>px</small></div></label>
+                <label class="field"><span>Y</span><div><input type="number" id="propY" step="1"><small>px</small></div></label>
+                <label class="field"><span>너비</span><div><input type="number" id="propW" min="1"><small>px</small></div></label>
+                <label class="field"><span>높이</span><div><input type="number" id="propH" min="1"><small>px</small></div></label>
+              </div>
+              <div class="field-row"><label>회전</label><div class="compact-input"><input type="number" id="propRotate" value="0"><small>deg</small></div></div>
+            </div>
+            <div class="inspector-section">
+              <div class="section-heading">모양 <span class="section-chevron">⌃</span></div>
+              <div class="field-row"><label>배경색</label><div class="color-control"><input type="color" id="propBg" value="#ffffff"><input type="text" id="propBgText" value="#FFFFFF"></div></div>
+              <div class="field-row"><label>글자색</label><div class="color-control"><input type="color" id="propColor" value="#172033"><input type="text" id="propColorText" value="#172033"></div></div>
+              <div class="field-row"><label>모서리</label><div class="compact-input"><input type="number" id="propRadius" min="0" value="0"><small>px</small></div></div>
+              <div class="field-row"><label>불투명도</label><div class="range-control"><input type="range" id="propOpacity" min="0" max="100" value="100"><span id="opacityValue">100%</span></div></div>
+            </div>
+            <div class="inspector-section">
+              <div class="section-heading">텍스트 <span class="section-chevron">⌃</span></div>
+              <label class="stack-field"><span>내용</span><textarea id="propText" rows="3" placeholder="텍스트를 입력하세요"></textarea></label>
+              <div class="field-row"><label>글자 크기</label><div class="compact-input"><input type="number" id="propFont" min="8" max="160"><small>px</small></div></div>
+              <div class="field-row"><label>굵기</label><select id="propWeight"><option value="400">보통</option><option value="500">중간</option><option value="600">세미볼드</option><option value="700">볼드</option><option value="800">엑스트라볼드</option></select></div>
+            </div>
+          </div>
+        </div>
+        <div class="inspector-scroll interaction-inspector" id="interactionInspector" hidden>
+          <div class="panel-heading"><div><h2>상호작용</h2><p>요소를 클릭했을 때 실행할 동작이에요.</p></div></div>
+          <div class="interaction-card"><span class="interaction-icon">↗</span><div><strong>페이지 이동</strong><p>다른 페이지 또는 외부 주소로 이동</p></div><button id="addLinkAction">＋</button></div>
+          <div class="interaction-card"><span class="interaction-icon">⌁</span><div><strong>스크롤 이동</strong><p>페이지 내 특정 요소로 이동</p></div><button id="addScrollAction">＋</button></div>
+          <div id="actionEditor" class="action-editor"><p>캔버스에서 요소를 선택한 뒤 동작을 추가하세요.</p></div>
+        </div>
+        <div class="right-footer"><span class="help-mark">?</span><span>도움말 및 단축키</span><span class="footer-version">v0.1</span></div>
+      </aside>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
