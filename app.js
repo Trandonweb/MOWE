@@ -23,7 +23,7 @@
     $('#selectedType').textContent=(el.dataset.type||'ELEMENT').toUpperCase();$('#selectedName').textContent=el.dataset.name||typeNames[el.dataset.type]||'요소';
     $('#propX').value=Math.round(cssNum(el,'left'));$('#propY').value=Math.round(cssNum(el,'top'));$('#propW').value=Math.round(el.getBoundingClientRect().width/(parseFloat(getComputedStyle(artboard).width)/artboard.offsetWidth)||1);$('#propH').value=Math.round(el.getBoundingClientRect().height);$('#propRotate').value=parseInt((el.style.transform.match(/rotate\((-?[\d.]+)/)||[])[1]||0);
     const bg=rgbToHex(getComputedStyle(el).backgroundColor)||'#ffffff', color=rgbToHex(getComputedStyle(el).color)||'#172033';$('#propBg').value=bg;$('#propBgText').value=bg.toUpperCase();$('#propColor').value=color;$('#propColorText').value=color.toUpperCase();$('#propRadius').value=parseInt(getComputedStyle(el).borderRadius)||0;$('#propOpacity').value=Math.round((parseFloat(getComputedStyle(el).opacity)||1)*100);$('#opacityValue').textContent=$('#propOpacity').value+'%';
-    $('#propText').value=el.innerText||'';$('#propFont').value=parseInt(getComputedStyle(el).fontSize)||16;$('#propWeight').value=getComputedStyle(el).fontWeight;
+    $('#propText').value=el.innerText||'';$('#propFont').value=parseInt(getComputedStyle(el).fontSize)||16;$('#propWeight').value=getComputedStyle(el).fontWeight;$('#propBorder').value=rgbToHex(getComputedStyle(el).borderColor)||'#dfe3ec';$('#propBorderText').value=$('#propBorder').value.toUpperCase();$('#propBorderWidth').value=parseInt(getComputedStyle(el).borderTopWidth)||0;$('#propFamily').value=getComputedStyle(el).fontFamily.includes('Georgia')?'Georgia, serif':getComputedStyle(el).fontFamily.includes('Arial')?'Arial, sans-serif':getComputedStyle(el).fontFamily.includes('monospace')?'monospace':'Pretendard, sans-serif';$('#propAlign').value=getComputedStyle(el).textAlign;$('#propLineHeight').value=parseFloat(getComputedStyle(el).lineHeight)/parseFloat(getComputedStyle(el).fontSize)||1.5;
     $$('.mode-choice').forEach(b=>b.classList.toggle('active',b.dataset.layout===(el.dataset.layout||'absolute')));
   };
   const rgbToHex = rgb => {const m=rgb.match(/\d+/g);if(!m||m.length<3)return null;return '#'+m.slice(0,3).map(v=>(+v).toString(16).padStart(2,'0')).join('');};
@@ -36,12 +36,12 @@
   bindProp('#propOpacity',el=>{el.style.opacity=$('#propOpacity').value/100;$('#opacityValue').textContent=$('#propOpacity').value+'%';});
   bindProp('#propText',el=>{el.textContent=$('#propText').value;});
   bindProp('#propFont',el=>el.style.fontSize=Math.max(8,+$('#propFont').value)+'px');
-  bindProp('#propWeight',el=>el.style.fontWeight=$('#propWeight').value);
-  ['#propBgText','#propColorText'].forEach(s=>$(s).addEventListener('change',()=>{const v=$(s).value.trim();if(/^#[0-9a-f]{6}$/i.test(v)){const target=s==='#propBgText'?'#propBg':'#propColor';$(target).value=v;$(target).dispatchEvent(new Event('input'));}}));
+  bindProp('#propWeight',el=>el.style.fontWeight=$('#propWeight').value);\n  bindProp('#propBorder',el=>{el.style.borderColor=$('#propBorder').value;$('#propBorderText').value=$('#propBorder').value.toUpperCase();});\n  bindProp('#propBorderWidth',el=>el.style.borderWidth=Math.max(0,+$('#propBorderWidth').value)+'px');\n  bindProp('#propFamily',el=>el.style.fontFamily=$('#propFamily').value);\n  bindProp('#propAlign',el=>el.style.textAlign=$('#propAlign').value);\n  bindProp('#propLineHeight',el=>el.style.lineHeight=Math.max(.8,+$('#propLineHeight').value)+';');
+  ['#propBgText','#propColorText','#propBorderText'].forEach(s=>$(s).addEventListener('change',()=>{const v=$(s).value.trim();if(/^#[0-9a-f]{6}$/i.test(v)){const target=s==='#propBgText'?'#propBg':s==='#propBorderText'?'#propBorder':'#propColor';$(target).value=v;$(target).dispatchEvent(new Event('input'));}}));
   const makeElement = type => {
     const el=document.createElement(type==='image'?'div':type==='input'?'input':type==='divider'?'div':'div');el.className='demo-el';el.dataset.id=id();el.dataset.type=type;el.dataset.name=typeNames[type];el.style.position='absolute';el.style.left='120px';el.style.top='120px';el.style.boxSizing='border-box';el.style.cursor='move';
     if(type==='text'){el.textContent='새 텍스트';Object.assign(el.style,{width:'240px',height:'48px',fontSize:'28px',fontWeight:'700',color:'#202638'});}
-    if(type==='button'){el.textContent='버튼';Object.assign(el.style,{width:'140px',height:'46px',display:'flex',alignItems:'center',justifyContent:'center',background:'#6478f5',color:'#fff',borderRadius:'8px',fontWeight:'700'});}
+    if(type==='button'){el.textContent='버튼';Object.assign(el.style,{width:'140px',height:'46px',display:'flex',alignItems:'center',justifyContent:'center',background:'#3867E8',color:'#fff',borderRadius:'8px',fontWeight:'700'});}
     if(type==='shape'){Object.assign(el.style,{width:'120px',height:'120px',background:'#a9b6ff',borderRadius:'12px'});}
     if(type==='container'){Object.assign(el.style,{width:'300px',height:'180px',background:'#f2f4fa',border:'1px dashed #cbd1df',borderRadius:'10px'});}
     if(type==='image'){el.textContent='이미지 URL을 설정하세요';Object.assign(el.style,{width:'240px',height:'150px',background:'#f1f3f8',border:'1px dashed #b9c1d2',borderRadius:'8px',display:'grid',placeItems:'center',color:'#8a94a8',fontSize:'12px'});el.dataset.image='';}
@@ -49,7 +49,7 @@
     if(type==='input'){el.placeholder='내용을 입력하세요';Object.assign(el.style,{width:'230px',height:'42px',border:'1px solid #dfe3ec',borderRadius:'7px',padding:'0 12px',background:'#fff'});}
     if(type==='video'){el.textContent='▶ 동영상 영역';Object.assign(el.style,{width:'320px',height:'180px',background:'#20283a',color:'#fff',display:'grid',placeItems:'center',borderRadius:'10px'});}
     if(type==='divider'){Object.assign(el.style,{width:'300px',height:'1px',background:'#dce1ea'});}
-    if(type==='badge'){el.textContent='NEW';Object.assign(el.style,{width:'68px',height:'28px',display:'grid',placeItems:'center',background:'#e9edff',color:'#5c70ee',borderRadius:'30px',fontSize:'11px',fontWeight:'700'});}
+    if(type==='badge'){el.textContent='NEW';Object.assign(el.style,{width:'68px',height:'28px',display:'grid',placeItems:'center',background:'#e5f8f5',color:'#159b89',borderRadius:'30px',fontSize:'11px',fontWeight:'700'});}
     return el;
   };
   const addElement = type => {snapshot();const el=makeElement(type);canvas.appendChild(el);select(el);save();updateCode();notify(typeNames[type]+' 요소를 추가했어요.');};
