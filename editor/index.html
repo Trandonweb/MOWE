@@ -144,6 +144,9 @@
                 <label class="field"><span>높이</span><div><input type="number" id="propH" min="1"><small>px</small></div></label>
               </div>
               <div class="field-row"><label>회전</label><div class="compact-input"><input type="number" id="propRotate" value="0"><small>deg</small></div></div>
+              <div class="field-row"><label>레이어 순서</label><div class="compact-input"><input type="number" id="propZ" value="1"><small>z</small></div></div>
+              <label class="stack-field"><span>CSS 클래스</span><input id="propClass" type="text" placeholder="예: hero-title highlight"></label>
+              <label class="stack-field"><span>HTML 속성 (한 줄에 하나씩 key=value)</span><textarea id="propAttrs" rows="3" placeholder="title=설명&#10;aria-label=버튼"></textarea></label>
             </div>
             <div class="inspector-section">
               <div class="section-heading">모양 <span class="section-chevron">⌃</span></div>
@@ -162,7 +165,7 @@
               <div class="field-row"><label>정렬</label><select id="propAlign"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></div>
               <div class="field-row"><label>줄 간격</label><div class="compact-input"><input type="number" id="propLineHeight" min="0.8" max="3" step="0.1" value="1.5"><small>배</small></div></div>
               <div class="field-row"><label>굵기</label><select id="propWeight"><option value="400">보통</option><option value="500">중간</option><option value="600">세미볼드</option><option value="700">볼드</option><option value="800">엑스트라볼드</option></select></div>
-              <label class="stack-field media-field" hidden><span>이미지 주소(URL)</span><input id="propImageUrl" type="url" placeholder="https://example.com/image.jpg"></label>
+              <label class="stack-field media-field" hidden><span>이미지 주소(URL)</span><input id="propImageUrl" type="url" placeholder="https://example.com/image.jpg"><input id="propImageFile" type="file" accept="image/*" aria-label="이미지 파일 업로드"></label>
               <label class="stack-field media-field" hidden><span>동영상 주소(URL)</span><input id="propVideoUrl" type="url" placeholder="YouTube 또는 MP4 주소"></label>
             </div>
           </div>
