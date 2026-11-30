@@ -14,12 +14,13 @@
       <a class="brand" href="/MOWE/" aria-label="MOWEON 홈">
         <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
         <span class="brand-wordmark">MOWEON</span><span class="brand-slogan">More and More,<br>Make Our Website Easily</span>
-        <span class="brand-divider"></span><span class="project-name">내 첫 번째 프로젝트</span>
+        <span class="brand-divider"></span><span class="project-name" id="projectName">프로젝트 불러오는 중...</span>
       </a>
       <div class="top-center">
         <span class="save-status"><i class="status-dot"></i><span id="saveStatus">모든 변경사항 저장됨</span></span>
       </div>
       <div class="top-actions">
+        <a class="button button-quiet" href="/MOWE/projects/">내 프로젝트</a>
         <button class="icon-button" id="undoBtn" title="실행 취소" aria-label="실행 취소">↶</button>
         <button class="icon-button" id="redoBtn" title="다시 실행" aria-label="다시 실행">↷</button>
         <span class="top-separator"></span>
@@ -29,6 +30,26 @@
       </div>
     </header>
 
+    <nav class="ribbon-bar" aria-label="편집 메뉴">
+      <div class="ribbon-tabs">
+        <button class="ribbon-tab active" data-ribbon="home">홈</button>
+        <button class="ribbon-tab" data-ribbon="insert">삽입</button>
+        <button class="ribbon-tab" data-ribbon="design">디자인</button>
+        <button class="ribbon-tab" data-ribbon="effects">효과</button>
+        <button class="ribbon-tab" data-ribbon="animation">애니메이션</button>
+        <button class="ribbon-tab" data-ribbon="view">보기</button>
+        <button class="ribbon-tab file-tab" data-ribbon="file">파일</button>
+      </div>
+      <div class="ribbon-tools" id="ribbonTools">
+        <div class="ribbon-panel active" data-ribbon-panel="home"><button data-ribbon-action="undo">↶ 실행 취소</button><button data-ribbon-action="redo">↷ 다시 실행</button><i></i><button data-ribbon-action="save">저장</button><button data-ribbon-action="pages">페이지 관리</button></div>
+        <div class="ribbon-panel" data-ribbon-panel="insert"><button data-add="text">T 텍스트</button><button data-add="button">▰ 버튼</button><button data-add="image">▧ 이미지</button><button data-add="shape">□ 도형</button><button data-add="container">▣ 컨테이너</button><button data-add="video">▷ 동영상</button><button data-add="input">▤ 입력창</button><button data-add="divider">━ 구분선</button></div>
+        <div class="ribbon-panel" data-ribbon-panel="design"><button data-ribbon-action="design">선택 요소 속성 열기</button><span>색상·글꼴·배치 설정은 오른쪽 디자인 패널에서 편집할 수 있어요.</span></div>
+        <div class="ribbon-panel" data-ribbon-panel="effects"><button data-ribbon-action="shadow">그림자 켜기 / 끄기</button><span>선택한 요소에 은은한 그림자 효과를 적용해요.</span></div>
+        <div class="ribbon-panel" data-ribbon-panel="animation"><span class="ribbon-soon">애니메이션 편집은 다음 업데이트에서 제공할 예정이에요.</span></div>
+        <div class="ribbon-panel" data-ribbon-panel="view"><button data-device="desktop">데스크톱</button><button data-device="tablet">태블릿</button><button data-device="mobile">모바일</button><button data-ribbon-action="fit">화면에 맞추기</button></div>
+        <div class="ribbon-panel" data-ribbon-panel="file"><button data-ribbon-action="dashboard">내 프로젝트</button><button data-ribbon-action="preview">미리보기</button><button data-ribbon-action="export">HTML 내보내기</button></div>
+      </div>
+    </nav>
     <main class="workspace">
       <aside class="left-panel panel">
         <div class="panel-tabs">
@@ -181,6 +202,9 @@
     </main>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="../app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(async()=>{const client=window.supabase.createClient("https://permicimpggvjvshyvvs.supabase.co","sb_publishable_wSYUG0MLueMRaNukOtr35g_bqEk_0Sp");const {data,error}=await client.auth.getSession();if(error||!data.session){location.replace("/MOWE/signin/");return;}const id=new URLSearchParams(location.search).get("id");if(!id){location.replace("/MOWE/projects/");return;}const {data:project,error:projectError}=await client.from("projects").select("id,name,description").eq("id",id).single();if(projectError||!project){document.body.textContent="프로젝트를 찾을 수 없거나 접근 권한이 없습니다.";return;}const {data:file}=await client.from("project_files").select("content").eq("project_id",id).eq("path","project.json").maybeSingle();let projectData=null;if(file?.content){try{projectData=JSON.parse(file.content)}catch(e){console.error("프로젝트 데이터 파싱 실패",e)}}if(!projectData)projectData={version:1,pages:[{id:"home",name:"홈",html:""}],pageIndex:0,actions:{},customJs:"",customCss:""};window.MOWEON_BOOTSTRAP={client,user:data.session.user,project,projectData};const script=document.createElement("script");script.src="../app.js";document.body.appendChild(script);})();
+</script>
 </body>
 </html>
