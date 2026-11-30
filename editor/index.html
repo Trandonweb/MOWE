@@ -14,12 +14,13 @@
       <a class="brand" href="/MOWE/" aria-label="MOWEON 홈">
         <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
         <span class="brand-wordmark">MOWEON</span><span class="brand-slogan">More and More,<br>Make Our Website Easily</span>
-        <span class="brand-divider"></span><span class="project-name">내 첫 번째 프로젝트</span>
+        <span class="brand-divider"></span><span class="project-name" id="projectName">프로젝트 불러오는 중...</span>
       </a>
       <div class="top-center">
         <span class="save-status"><i class="status-dot"></i><span id="saveStatus">모든 변경사항 저장됨</span></span>
       </div>
       <div class="top-actions">
+        <a class="button button-quiet" href="/MOWE/projects/">내 프로젝트</a>
         <button class="icon-button" id="undoBtn" title="실행 취소" aria-label="실행 취소">↶</button>
         <button class="icon-button" id="redoBtn" title="다시 실행" aria-label="다시 실행">↷</button>
         <span class="top-separator"></span>
@@ -181,6 +182,9 @@
     </main>
   </div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="../app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(async()=>{const client=window.supabase.createClient("https://permicimpggvjvshyvvs.supabase.co","sb_publishable_wSYUG0MLueMRaNukOtr35g_bqEk_0Sp");const {data,error}=await client.auth.getSession();if(error||!data.session){location.replace("/MOWE/signin/");return;}const id=new URLSearchParams(location.search).get("id");if(!id){location.replace("/MOWE/projects/");return;}const {data:project,error:projectError}=await client.from("projects").select("id,name,description").eq("id",id).single();if(projectError||!project){document.body.textContent="프로젝트를 찾을 수 없거나 접근 권한이 없습니다.";return;}const {data:file}=await client.from("project_files").select("content").eq("project_id",id).eq("path","project.json").maybeSingle();let projectData=null;if(file?.content){try{projectData=JSON.parse(file.content)}catch(e){console.error("프로젝트 데이터 파싱 실패",e)}}window.MOWEON_BOOTSTRAP={client,user:data.session.user,project,projectData};const script=document.createElement("script");script.src="../app.js";document.body.appendChild(script);})();
+</script>
 </body>
 </html>
