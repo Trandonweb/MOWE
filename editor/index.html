@@ -1,210 +1,52 @@
-<!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f6f8">
-  <title>MOWEON — More and More, Make Our Website Easily</title>
-  <meta name="description" content="MOWEON — More and More, Make Our Website Easily. 누구나 쉽고 자유롭게 웹사이트를 만드는 공간.">
-  <link rel="stylesheet" href="../styles.css">
-</head>
-<body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="/MOWE/" aria-label="MOWEON 홈">
-        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
-        <span class="brand-wordmark">MOWEON</span><span class="brand-slogan">More and More,<br>Make Our Website Easily</span>
-        <span class="brand-divider"></span><span class="project-name" id="projectName">프로젝트 불러오는 중...</span>
-      </a>
-      <div class="top-center">
-        <span class="save-status"><i class="status-dot"></i><span id="saveStatus">모든 변경사항 저장됨</span></span>
-      </div>
-      <div class="top-actions">
-        <a class="button button-quiet" href="/MOWE/projects/">내 프로젝트</a>
-        <button class="icon-button" id="undoBtn" title="실행 취소" aria-label="실행 취소">↶</button>
-        <button class="icon-button" id="redoBtn" title="다시 실행" aria-label="다시 실행">↷</button>
-        <span class="top-separator"></span>
-        <button class="button button-quiet" id="previewBtn"><span>◉</span> 미리보기</button>
-        <button class="button button-primary" id="publishBtn"><span>↑</span> 내보내기</button>
-        <a class="avatar" href="/MOWE/signout/" title="로그아웃" aria-label="로그아웃" style="display:grid;place-items:center;text-decoration:none">T</a>
-      </div>
-    </header>
-
-    <nav class="ribbon-bar" aria-label="편집 메뉴">
-      <div class="ribbon-tabs">
-        <button class="ribbon-tab active" data-ribbon="home">홈</button>
-        <button class="ribbon-tab" data-ribbon="insert">삽입</button>
-        <button class="ribbon-tab" data-ribbon="design">디자인</button>
-        <button class="ribbon-tab" data-ribbon="effects">효과</button>
-        <button class="ribbon-tab" data-ribbon="animation">애니메이션</button>
-        <button class="ribbon-tab" data-ribbon="view">보기</button>
-        <button class="ribbon-tab file-tab" data-ribbon="file">파일</button>
-      </div>
-      <div class="ribbon-tools" id="ribbonTools">
-        <div class="ribbon-panel active" data-ribbon-panel="home"><button data-ribbon-action="undo">↶ 실행 취소</button><button data-ribbon-action="redo">↷ 다시 실행</button><i></i><button data-ribbon-action="save">저장</button><button data-ribbon-action="pages">페이지 관리</button></div>
-        <div class="ribbon-panel" data-ribbon-panel="insert"><button data-add="text">T 텍스트</button><button data-add="button">▰ 버튼</button><button data-add="image">▧ 이미지</button><button data-add="shape">□ 도형</button><button data-add="container">▣ 컨테이너</button><button data-add="video">▷ 동영상</button><button data-add="input">▤ 입력창</button><button data-add="divider">━ 구분선</button></div>
-        <div class="ribbon-panel" data-ribbon-panel="design"><button data-ribbon-action="design">선택 요소 속성 열기</button><span>색상·글꼴·배치 설정은 오른쪽 디자인 패널에서 편집할 수 있어요.</span></div>
-        <div class="ribbon-panel" data-ribbon-panel="effects"><button data-ribbon-action="shadow">그림자 켜기 / 끄기</button><span>선택한 요소에 은은한 그림자 효과를 적용해요.</span></div>
-        <div class="ribbon-panel" data-ribbon-panel="animation"><span class="ribbon-soon">애니메이션 편집은 다음 업데이트에서 제공할 예정이에요.</span></div>
-        <div class="ribbon-panel" data-ribbon-panel="view"><button data-device="desktop">데스크톱</button><button data-device="tablet">태블릿</button><button data-device="mobile">모바일</button><button data-ribbon-action="fit">화면에 맞추기</button></div>
-        <div class="ribbon-panel" data-ribbon-panel="file"><button data-ribbon-action="dashboard">내 프로젝트</button><button data-ribbon-action="preview">미리보기</button><button data-ribbon-action="export">HTML 내보내기</button></div>
-      </div>
-    </nav>
-    <main class="workspace">
-      <aside class="left-panel panel">
-        <div class="panel-tabs">
-          <button class="panel-tab active" data-left-tab="add">요소 추가</button>
-          <button class="panel-tab" data-left-tab="pages">페이지</button>
-          <button class="panel-tab" data-left-tab="layers">레이어</button>
-        </div>
-        <section class="left-view active" id="view-add">
-          <div class="panel-heading"><div><h2>요소</h2><p>원하는 요소를 캔버스로 끌어오세요.</p></div></div>
-          <label class="search-box"><span>⌕</span><input id="elementSearch" placeholder="요소 검색..." autocomplete="off"></label>
-          <div class="element-group">
-            <div class="group-title">기본 요소</div>
-            <div class="element-grid">
-              <button class="element-tile" data-add="text"><span class="tile-icon">T</span><span>텍스트</span></button>
-              <button class="element-tile" data-add="button"><span class="tile-icon button-icon">▰</span><span>버튼</span></button>
-              <button class="element-tile" data-add="image"><span class="tile-icon">▧</span><span>이미지</span></button>
-              <button class="element-tile" data-add="shape"><span class="tile-icon">□</span><span>도형</span></button>
-              <button class="element-tile" data-add="container"><span class="tile-icon">▣</span><span>컨테이너</span></button>
-              <button class="element-tile" data-add="link"><span class="tile-icon">↗</span><span>링크</span></button>
-            </div>
-          </div>
-          <div class="element-group">
-            <div class="group-title">입력 및 콘텐츠</div>
-            <div class="element-grid">
-              <button class="element-tile" data-add="input"><span class="tile-icon">▤</span><span>입력창</span></button>
-              <button class="element-tile" data-add="video"><span class="tile-icon">▷</span><span>동영상</span></button>
-              <button class="element-tile" data-add="divider"><span class="tile-icon">━</span><span>구분선</span></button>
-              <button class="element-tile" data-add="badge"><span class="tile-icon">✳</span><span>배지</span></button>
-            </div>
-          </div>
-          <div class="left-tip"><span class="tip-icon">✦</span><div><strong>빠른 팁</strong><p>요소를 선택한 뒤 캔버스에서 드래그하면 자유롭게 위치를 바꿀 수 있어요.</p></div></div>
-        </section>
-        <section class="left-view" id="view-pages">
-          <div class="panel-heading"><div><h2>페이지</h2><p>프로젝트의 페이지를 관리해요.</p></div><button class="small-add" id="addPageBtn">＋</button></div>
-          <div id="pageList" class="page-list"></div>
-        </section>
-        <section class="left-view" id="view-layers">
-          <div class="panel-heading"><div><h2>레이어</h2><p>요소의 순서와 선택을 관리해요.</p></div></div>
-          <div id="layerList" class="layer-list"></div>
-        </section>
-      </aside>
-
-      <section class="editor-area">
-        <div class="canvas-toolbar">
-          <div class="breadcrumb"><span class="crumb-muted">페이지</span><span class="crumb-slash">/</span><strong id="currentPageName">홈</strong></div>
-          <div class="canvas-tools">
-            <button class="tool-button active" id="selectTool" title="선택 도구">↖</button>
-            <span class="tool-divider"></span>
-            <button class="tool-button" data-zoom="out" title="축소">−</button>
-            <span class="zoom-label" id="zoomLabel">100%</span>
-            <button class="tool-button" data-zoom="in" title="확대">＋</button>
-            <span class="tool-divider"></span>
-            <button class="device-button active" data-device="desktop" title="데스크톱">▱</button>
-            <button class="device-button" data-device="tablet" title="태블릿">▯</button>
-            <button class="device-button" data-device="mobile" title="모바일">▯</button>
-          </div>
-          <div class="canvas-right"><span class="canvas-size" id="canvasSize">1440 × 900</span><button class="tool-button" id="fitBtn" title="화면에 맞추기">⤢</button></div>
-        </div>
-        <div class="canvas-viewport" id="canvasViewport">
-          <div class="canvas-stage" id="canvasStage">
-            <div class="artboard" id="artboard" data-device="desktop">
-              <div class="site-canvas" id="siteCanvas">
-                <div class="site-nav demo-el" data-id="welcome-nav" data-type="container" style="left:0;top:0;width:100%;height:76px;position:absolute;background:#ffffff;display:flex;align-items:center;padding:0 64px;box-sizing:border-box">
-                  <div class="nav-logo" style="font-size:20px;font-weight:800;color:#172033">studio<span style="color:#3867E8">.</span></div>
-                  <div style="margin-left:auto;display:flex;gap:28px;font-size:13px;color:#647084"><span>소개</span><span>서비스</span><span>문의</span></div>
-                  <div style="margin-left:28px;background:#172033;color:white;padding:11px 18px;border-radius:8px;font-size:12px;font-weight:700">시작하기</div>
-                </div>
-                <div class="demo-el" data-id="hero-title" data-type="text" style="position:absolute;left:110px;top:215px;width:600px;height:145px;font-size:58px;line-height:1.18;letter-spacing:-2.8px;font-weight:800;color:#172033">아이디어를 현실로<br><span style="color:#3867E8">만드는 공간.</span></div>
-                <div class="demo-el" data-id="hero-copy" data-type="text" style="position:absolute;left:114px;top:390px;width:470px;height:58px;font-size:16px;line-height:1.8;color:#778195">복잡한 과정은 줄이고, 당신의 가능성에 집중하세요.<br>더 나은 경험을 만드는 첫걸음.</div>
-                <div class="demo-el" data-id="hero-button" data-type="button" style="position:absolute;left:114px;top:490px;width:154px;height:52px;background:#3867E8;color:white;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;box-shadow:0 8px 20px #3867E833">프로젝트 시작하기</div>
-                <div class="demo-el" data-id="hero-card" data-type="container" style="position:absolute;left:790px;top:190px;width:500px;height:440px;border-radius:22px;background:linear-gradient(145deg,#e9edff,#d8defe);overflow:hidden">
-                  <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:#b9c4ff;left:100px;top:65px"></div>
-                  <div style="position:absolute;width:210px;height:270px;background:#fff;border-radius:16px;left:145px;top:90px;box-shadow:0 25px 60px #5967b333;transform:rotate(-7deg);padding:22px;box-sizing:border-box">
-                    <div style="height:9px;width:65px;border-radius:8px;background:#dce1f2;margin-bottom:20px"></div><div style="height:80px;border-radius:10px;background:linear-gradient(135deg,#8495f8,#c4ccff);margin-bottom:15px"></div><div style="height:8px;width:90%;background:#e8eaf2;border-radius:8px;margin-bottom:9px"></div><div style="height:8px;width:60%;background:#e8eaf2;border-radius:8px"></div><div style="height:28px;width:80px;border-radius:7px;background:#3867E8;margin-top:24px"></div>
-                  </div>
-                </div>
-                <div class="demo-el" data-id="bottom-note" data-type="text" style="position:absolute;left:114px;top:730px;width:500px;height:25px;color:#a0a8b7;font-size:12px;letter-spacing:1px">DESIGNED FOR WHAT'S NEXT · 2026</div>
-              </div>
-            </div>
-          </div>
-          <div class="canvas-empty-hint" id="emptyHint">요소를 추가하거나 캔버스에서 직접 선택해 보세요.</div>
-        </div>
-        <div class="bottom-bar">
-          <div class="bottom-left"><span class="keyboard-hint">⌘</span><span>+ 클릭으로 여러 요소 선택</span><span class="bottom-divider"></span><span id="selectionInfo">선택된 요소 없음</span></div>
-          <button class="code-toggle" id="codeToggle"><span>〈/〉</span> 코드 편집기 <span class="toggle-chevron">⌃</span></button>
-        </div>
-        <section class="code-panel" id="codePanel">
-          <div class="code-header">
-            <div class="code-tabs">
-              <button class="code-tab active" data-code-tab="html"><span class="code-dot html-dot"></span>HTML</button>
-              <button class="code-tab" data-code-tab="css"><span class="code-dot css-dot"></span>CSS</button>
-              <button class="code-tab" data-code-tab="js"><span class="code-dot js-dot"></span>JavaScript</button>
-            </div>
-            <div class="code-actions"><span id="codeMessage">화면과 코드가 연결되어 있어요.</span><button class="code-action" id="copyCodeBtn">복사</button><button class="code-action apply-code" id="applyCodeBtn">화면에 적용</button></div>
-          </div>
-          <textarea id="codeEditor" class="code-editor" spellcheck="false" aria-label="코드 편집기"></textarea>
-        </section>
-      </section>
-
-      <aside class="right-panel panel">
-        <div class="right-tabs"><button class="right-tab active" data-right-tab="design">디자인</button><button class="right-tab" data-right-tab="interactions">상호작용</button></div>
-        <div class="inspector-scroll" id="designInspector">
-          <div class="inspector-empty" id="inspectorEmpty"><div class="empty-icon">◇</div><strong>요소를 선택하세요</strong><p>캔버스에서 요소를 선택하면<br>속성을 편집할 수 있어요.</p></div>
-          <div id="inspectorContent" hidden>
-            <div class="selected-heading"><div><span class="selected-type" id="selectedType">TEXT</span><h2 id="selectedName">텍스트</h2></div><button class="more-button" id="deleteElementBtn" title="요소 삭제">⌫</button></div>
-            <div class="inspector-section">
-              <div class="section-heading">배치 <span class="section-chevron">⌃</span></div>
-              <div class="layout-mode"><button class="mode-choice active" data-layout="absolute">자유 배치</button><button class="mode-choice" data-layout="flow">반응형</button></div>
-              <div class="field-grid">
-                <label class="field"><span>X</span><div><input type="number" id="propX" step="1"><small>px</small></div></label>
-                <label class="field"><span>Y</span><div><input type="number" id="propY" step="1"><small>px</small></div></label>
-                <label class="field"><span>너비</span><div><input type="number" id="propW" min="1"><small>px</small></div></label>
-                <label class="field"><span>높이</span><div><input type="number" id="propH" min="1"><small>px</small></div></label>
-              </div>
-              <div class="field-row"><label>회전</label><div class="compact-input"><input type="number" id="propRotate" value="0"><small>deg</small></div></div>
-              <div class="field-row"><label>레이어 순서</label><div class="compact-input"><input type="number" id="propZ" value="1"><small>z</small></div></div>
-              <label class="stack-field"><span>CSS 클래스</span><input id="propClass" type="text" placeholder="예: hero-title highlight"></label>
-              <label class="stack-field"><span>HTML 속성 (한 줄에 하나씩 key=value)</span><textarea id="propAttrs" rows="3" placeholder="title=설명&#10;aria-label=버튼"></textarea></label>
-            </div>
-            <div class="inspector-section">
-              <div class="section-heading">모양 <span class="section-chevron">⌃</span></div>
-              <div class="field-row"><label>배경색</label><div class="color-control"><input type="color" id="propBg" value="#ffffff"><input type="text" id="propBgText" value="#FFFFFF"></div></div>
-              <div class="field-row"><label>글자색</label><div class="color-control"><input type="color" id="propColor" value="#172033"><input type="text" id="propColorText" value="#172033"></div></div>
-              <div class="field-row"><label>테두리색</label><div class="color-control"><input type="color" id="propBorder" value="#dfe3ec"><input type="text" id="propBorderText" value="#DFE3EC"></div></div>
-              <div class="field-row"><label>테두리 두께</label><div class="compact-input"><input type="number" id="propBorderWidth" min="0" max="30" value="0"><small>px</small></div></div>
-              <div class="field-row"><label>모서리</label><div class="compact-input"><input type="number" id="propRadius" min="0" value="0"><small>px</small></div></div>
-              <div class="field-row"><label>불투명도</label><div class="range-control"><input type="range" id="propOpacity" min="0" max="100" value="100"><span id="opacityValue">100%</span></div></div>
-            </div>
-            <div class="inspector-section">
-              <div class="section-heading">텍스트 <span class="section-chevron">⌃</span></div>
-              <label class="stack-field"><span>내용</span><textarea id="propText" rows="3" placeholder="텍스트를 입력하세요"></textarea></label>
-              <div class="field-row"><label>글자 크기</label><div class="compact-input"><input type="number" id="propFont" min="8" max="160"><small>px</small></div></div>
-              <div class="field-row"><label>글꼴</label><select id="propFamily"><option value="Pretendard, sans-serif">Pretendard</option><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="monospace">고정폭</option></select></div>
-              <div class="field-row"><label>정렬</label><select id="propAlign"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></div>
-              <div class="field-row"><label>줄 간격</label><div class="compact-input"><input type="number" id="propLineHeight" min="0.8" max="3" step="0.1" value="1.5"><small>배</small></div></div>
-              <div class="field-row"><label>굵기</label><select id="propWeight"><option value="400">보통</option><option value="500">중간</option><option value="600">세미볼드</option><option value="700">볼드</option><option value="800">엑스트라볼드</option></select></div>
-              <label class="stack-field media-field" hidden><span>이미지 주소(URL)</span><input id="propImageUrl" type="url" placeholder="https://example.com/image.jpg"><input id="propImageFile" type="file" accept="image/*" aria-label="이미지 파일 업로드"></label>
-              <label class="stack-field media-field" hidden><span>동영상 주소(URL)</span><input id="propVideoUrl" type="url" placeholder="YouTube 또는 MP4 주소"></label>
-            </div>
-          </div>
-        </div>
-        <div class="inspector-scroll interaction-inspector" id="interactionInspector" hidden>
-          <div class="panel-heading"><div><h2>상호작용</h2><p>요소를 클릭했을 때 실행할 동작이에요.</p></div></div>
-          <div class="interaction-card"><span class="interaction-icon">↗</span><div><strong>페이지 이동</strong><p>다른 페이지 또는 외부 주소로 이동</p></div><button id="addLinkAction">＋</button></div>
-          <div class="interaction-card"><span class="interaction-icon">⌁</span><div><strong>스크롤 이동</strong><p>페이지 내 특정 요소로 이동</p></div><button id="addScrollAction">＋</button></div>
-          <div id="actionEditor" class="action-editor"><p>캔버스에서 요소를 선택한 뒤 동작을 추가하세요.</p></div>
-        </div>
-        <div class="right-footer"><span class="help-mark">?</span><span>도움말 및 단축키</span><span class="footer-version">v0.1</span></div>
-      </aside>
-    </main>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-(async()=>{const client=window.supabase.createClient("https://permicimpggvjvshyvvs.supabase.co","sb_publishable_wSYUG0MLueMRaNukOtr35g_bqEk_0Sp");const {data,error}=await client.auth.getSession();if(error||!data.session){location.replace("/MOWE/signin/");return;}const id=new URLSearchParams(location.search).get("id");if(!id){location.replace("/MOWE/projects/");return;}const {data:project,error:projectError}=await client.from("projects").select("id,name,description").eq("id",id).single();if(projectError||!project){document.body.textContent="프로젝트를 찾을 수 없거나 접근 권한이 없습니다.";return;}const {data:file}=await client.from("project_files").select("content").eq("project_id",id).eq("path","project.json").maybeSingle();let projectData=null;if(file?.content){try{projectData=JSON.parse(file.content)}catch(e){console.error("프로젝트 데이터 파싱 실패",e)}}if(!projectData)projectData={version:1,pages:[{id:"home",name:"홈",html:""}],pageIndex:0,actions:{},customJs:"",customCss:""};window.MOWEON_BOOTSTRAP={client,user:data.session.user,project,projectData};const script=document.createElement("script");script.src="../app.js";document.body.appendChild(script);})();
-</script>
-</body>
-</html>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f9fc"><title>웹사이트 편집기 — MOWEON</title><link rel="stylesheet" href="./editor.css"></head><body>
+<div class="editor-shell">
+<header class="topbar">
+<a class="brand" href="/MOWE/"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>MOWEON<small>STUDIO</small></span></a>
+<div class="project-title-wrap"><a class="back-link" href="/MOWE/projects/" title="내 프로젝트">‹</a><input id="projectTitle" class="project-title" value="불러오는 중..." aria-label="프로젝트 이름"><span class="save-state" id="saveState"><i></i>저장됨</span></div>
+<div class="top-actions"><button class="top-icon" id="undoBtn" title="실행 취소 (Ctrl+Z)">↶</button><button class="top-icon" id="redoBtn" title="다시 실행 (Ctrl+Y)">↷</button><span class="top-divider"></span><button class="btn quiet" id="previewBtn">미리보기</button><button class="btn primary" id="exportBtn">내보내기 <span>↗</span></button><button class="avatar" id="accountBtn" title="계정 메뉴">T</button></div>
+</header>
+<nav class="ribbon"><div class="ribbon-tabs" role="tablist"><button class="ribbon-tab active" data-tab="home">홈</button><button class="ribbon-tab" data-tab="insert">삽입</button><button class="ribbon-tab" data-tab="design">디자인</button><button class="ribbon-tab" data-tab="effects">효과</button><button class="ribbon-tab" data-tab="animation">애니메이션</button><button class="ribbon-tab" data-tab="view">보기</button><button class="ribbon-tab" data-tab="code">코드</button><button class="ribbon-tab file" data-tab="file">파일</button></div>
+<div class="ribbon-content">
+<div class="ribbon-panel active" data-panel="home"><button data-command="save">저장</button><button data-command="undo">↶ 실행 취소</button><button data-command="redo">↷ 다시 실행</button><span class="ribbon-sep"></span><button data-command="duplicate">요소 복제</button><button data-command="delete">요소 삭제</button><span class="ribbon-note">변경 사항은 자동으로 클라우드에 저장됩니다.</span></div>
+<div class="ribbon-panel" data-panel="insert"><button data-add="text">T 텍스트</button><button data-add="button">▰ 버튼</button><button data-add="image">▧ 이미지</button><button data-add="shape">□ 도형</button><button data-add="container">▣ 컨테이너</button><button data-add="link">↗ 링크</button><button data-add="input">▤ 입력창</button><button data-add="video">▷ 동영상</button><button data-add="divider">━ 구분선</button><button data-add="badge">✳ 배지</button></div>
+<div class="ribbon-panel" data-panel="design"><button data-theme="blue">코발트 블루</button><button data-theme="mint">민트</button><button data-theme="dark">미드나이트</button><span class="ribbon-note">테마는 새로 추가하는 요소와 페이지 배경에 적용됩니다.</span></div>
+<div class="ribbon-panel" data-panel="effects"><button data-effect="shadow">그림자 전환</button><button data-effect="border">테두리 전환</button><button data-effect="radius">둥근 모서리</button></div>
+<div class="ribbon-panel" data-panel="animation"><button data-animation="none">없음</button><button data-animation="fade">페이드 인</button><button data-animation="rise">아래에서 등장</button><button data-animation="float">부드럽게 떠오름</button></div>
+<div class="ribbon-panel" data-panel="view"><button data-device="desktop">데스크톱 1440</button><button data-device="tablet">태블릿 820</button><button data-device="mobile">모바일 390</button><span class="ribbon-sep"></span><button data-command="fit">화면에 맞춤</button><button data-command="grid">그리드 전환</button></div>
+<div class="ribbon-panel" data-panel="code"><button data-command="code">코드 편집기 열기</button><button data-code="html">HTML</button><button data-code="css">CSS</button><button data-code="js">JavaScript</button></div>
+<div class="ribbon-panel" data-panel="file"><button data-command="dashboard">내 프로젝트</button><button data-command="rename">프로젝트 이름 변경</button><button data-command="export">웹사이트 내보내기</button><button data-command="backup">프로젝트 백업 다운로드</button></div>
+</div></nav>
+<main class="workarea">
+<aside class="left-sidebar">
+<div class="side-tabs"><button class="side-tab active" data-side="pages">페이지</button><button class="side-tab" data-side="files">디렉토리</button><button class="side-tab" data-side="elements">요소</button></div>
+<section class="side-view active" id="side-pages"><div class="side-heading"><div><strong>페이지</strong><small id="pageCount">1개</small></div><button class="square-add" id="addPageBtn">＋</button></div><div id="pageList" class="page-list"></div><button class="wide-add" id="addPageWide">＋ 새 페이지 추가</button></section>
+<section class="side-view" id="side-files"><div class="side-heading"><div><strong>세부 디렉토리</strong><small id="directoryCount">0 / 150개</small></div><button class="square-add" id="addDirectoryBtn">＋</button></div><p class="side-description">프로젝트 안의 자료와 페이지 구조를 정리하세요.</p><div id="directoryTree" class="directory-tree"></div><button class="wide-add" id="addDirectoryWide">＋ 디렉토리 만들기</button></section>
+<section class="side-view" id="side-elements"><div class="side-heading"><div><strong>요소 추가</strong><small>캔버스에 추가</small></div></div><input class="side-search" id="elementSearch" placeholder="요소 검색"><div class="element-grid"><button data-add="text"><b>T</b>텍스트</button><button data-add="button"><b>▰</b>버튼</button><button data-add="image"><b>▧</b>이미지</button><button data-add="shape"><b>□</b>도형</button><button data-add="container"><b>▣</b>컨테이너</button><button data-add="link"><b>↗</b>링크</button><button data-add="input"><b>▤</b>입력창</button><button data-add="video"><b>▷</b>동영상</button><button data-add="divider"><b>━</b>구분선</button><button data-add="badge"><b>✳</b>배지</button></div><div class="hint-card"><b>빠른 팁</b><p>요소를 선택한 뒤 오른쪽 패널에서 크기와 색상, 글꼴을 바꿀 수 있어요.</p></div></section>
+</aside>
+<section class="canvas-column"><div class="canvas-toolbar"><div class="crumb"><span>페이지</span><b id="activePageName">홈</b></div><div class="canvas-controls"><button class="device-pill active" data-device="desktop">데스크톱</button><button class="device-pill" data-device="tablet">태블릿</button><button class="device-pill" data-device="mobile">모바일</button><span class="control-sep"></span><button id="zoomOut">−</button><span id="zoomLabel">70%</span><button id="zoomIn">＋</button></div><div class="canvas-dim" id="canvasDimensions">1440 × 900</div></div>
+<div class="canvas-viewport" id="canvasViewport"><div class="canvas-stage" id="canvasStage"><div class="artboard" id="artboard"><div class="site-canvas" id="siteCanvas"></div></div></div><div class="canvas-welcome" id="canvasWelcome"><div class="welcome-icon">✦</div><h2>여기에 웹사이트를 만들어 보세요.</h2><p>왼쪽에서 요소를 추가하거나, 위의 삽입 메뉴를 이용하세요.</p><div><button class="btn primary" data-add="text">텍스트 추가</button><button class="btn" data-add="container">섹션 추가</button></div></div></div>
+<div class="canvas-footer"><span id="selectionLabel">선택된 요소 없음</span><span>자동 저장 · Ctrl / ⌘ + S</span><button id="codeToggle">〈/〉 코드 편집기</button></div>
+<section class="code-drawer" id="codeDrawer"><div class="code-head"><div class="code-tabs"><button class="active" data-code-tab="html">HTML</button><button data-code-tab="css">CSS</button><button data-code-tab="js">JS</button></div><div><span id="codeStatus">코드 편집</span><button id="copyCode">복사</button><button id="applyCode" class="apply">화면에 적용</button></div></div><textarea id="codeEditor" spellcheck="false" aria-label="코드 편집기"></textarea></section>
+</section>
+<aside class="right-sidebar"><div class="inspector-head"><div><strong id="inspectorTitle">디자인 설정</strong><small id="inspectorSub">페이지 전체의 기본 설정</small></div><button id="clearSelection" title="선택 해제">×</button></div><div class="inspector-scroll">
+<div id="pageInspector">
+<div class="inspector-section"><h3>페이지 배경</h3><label class="prop-row"><span>배경색</span><input type="color" id="pageBg" value="#ffffff"></label><label class="prop-row"><span>페이지 너비</span><select id="pageWidth"><option value="1440">1440px · 와이드</option><option value="1200">1200px · 기본</option><option value="100%">100% · 유동형</option></select></label><label class="prop-row"><span>기본 글꼴</span><select id="pageFont"><option value="Pretendard, sans-serif">Pretendard</option><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option></select></label></div>
+<div class="inspector-section"><h3>빠른 테마</h3><div class="swatches"><button data-theme="blue"><i style="background:#3867e8"></i>블루</button><button data-theme="mint"><i style="background:#20bfa9"></i>민트</button><button data-theme="dark"><i style="background:#17233f"></i>다크</button></div></div>
+<div class="inspector-section"><h3>페이지 정보</h3><label class="prop-row stacked"><span>페이지 제목</span><input id="pageTitleInput" placeholder="홈"></label><label class="prop-row stacked"><span>주소 경로</span><input id="pageSlugInput" placeholder="index"></label></div>
+</div>
+<div id="elementInspector" hidden>
+<div class="selected-card"><span id="selectedType">ELEMENT</span><strong id="selectedName">요소</strong><button id="deleteSelected">삭제</button></div>
+<div class="inspector-section"><h3>내용</h3><label class="prop-row stacked"><span>텍스트</span><textarea id="elementText" rows="3"></textarea></label><label class="prop-row stacked"><span>링크 주소 (선택)</span><input id="elementLink" placeholder="https:// 또는 /about"></label><label class="prop-row stacked media-input" id="imageRow" hidden><span>이미지 URL 또는 파일</span><input id="imageUrl" placeholder="https://example.com/image.jpg"><input id="imageFile" type="file" accept="image/*"></label><label class="prop-row stacked media-input" id="videoRow" hidden><span>동영상 URL</span><input id="videoUrl" placeholder="MP4 또는 YouTube 주소"></label></div>
+<div class="inspector-section"><h3>크기 및 위치</h3><div class="two-cols"><label class="prop-row"><span>X</span><input type="number" id="posX"></label><label class="prop-row"><span>Y</span><input type="number" id="posY"></label><label class="prop-row"><span>너비</span><input type="number" id="sizeW" min="1"></label><label class="prop-row"><span>높이</span><input type="number" id="sizeH" min="1"></label></div><label class="prop-row"><span>회전</span><input type="number" id="rotate" min="-360" max="360"></label></div>
+<div class="inspector-section"><h3>색상 및 모양</h3><label class="prop-row"><span>배경색</span><input type="color" id="elementBg" value="#ffffff"></label><label class="prop-row"><span>글자색</span><input type="color" id="elementColor" value="#17233f"></label><label class="prop-row"><span>테두리색</span><input type="color" id="elementBorder" value="#dce3ef"></label><label class="prop-row"><span>테두리 두께</span><input type="number" id="borderWidth" min="0" max="20" value="0"></label><label class="prop-row"><span>모서리</span><input type="number" id="radius" min="0" max="100" value="8"></label><label class="prop-row"><span>투명도</span><input type="range" id="opacity" min="0" max="100" value="100"></label><label class="prop-row"><span>그림자</span><select id="shadow"><option value="none">없음</option><option value="soft">부드럽게</option><option value="strong">강하게</option></select></label></div>
+<div class="inspector-section"><h3>글꼴</h3><label class="prop-row"><span>크기</span><input type="number" id="fontSize" min="8" max="160"></label><label class="prop-row"><span>굵기</span><select id="fontWeight"><option value="400">보통</option><option value="500">중간</option><option value="600">세미볼드</option><option value="700">볼드</option><option value="800">엑스트라볼드</option></select></label><label class="prop-row"><span>글꼴</span><select id="fontFamily"><option value="Pretendard, sans-serif">Pretendard</option><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="monospace">고정폭</option></select></label><label class="prop-row"><span>정렬</span><select id="textAlign"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label><label class="prop-row"><span>줄 간격</span><input type="number" id="lineHeight" min="0.8" max="3" step="0.1" value="1.5"></label></div>
+<div class="inspector-section"><h3>반응형 배치</h3><label class="prop-row"><span>배치 방식</span><select id="layoutMode"><option value="absolute">자유 배치</option><option value="flow">흐름 배치</option></select></label><label class="prop-row"><span>레이어 순서</span><input type="number" id="zIndex" min="0" max="999"></label></div>
+</div>
+<div class="inspector-section"><h3>도움말</h3><p class="help-text">요소를 더블 클릭하면 캔버스에서 바로 텍스트를 편집할 수 있어요. Delete 키로 선택 요소를 삭제하고 Ctrl/⌘ + Z로 되돌릴 수 있습니다.</p></div>
+</div><div class="inspector-bottom"><span>모바일 · 태블릿 · 데스크톱 미리보기 지원</span></div></aside>
+</main></div>
+<div class="modal-backdrop" id="modalBackdrop"><form class="modal" id="modalForm"><div class="modal-head"><h2 id="modalTitle">새 항목</h2><button type="button" id="modalClose">×</button></div><p id="modalDescription"></p><label class="modal-field" id="modalNameWrap"><span id="modalNameLabel">이름</span><input id="modalName" required maxlength="70"></label><label class="modal-field" id="modalParentWrap" hidden><span>상위 디렉토리</span><select id="modalParent"><option value="">최상위</option></select></label><div class="modal-actions"><button type="button" class="btn" id="modalCancel">취소</button><button type="submit" class="btn primary" id="modalSubmit">만들기</button></div></form></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script><script>
+(async()=>{const client=window.supabase.createClient("https://permicimpggvjvshyvvs.supabase.co","sb_publishable_wSYUG0MLueMRaNukOtr35g_bqEk_0Sp");const {data,error}=await client.auth.getSession();if(error||!data.session){location.replace("/MOWE/signin/");return;}const id=new URLSearchParams(location.search).get("id");if(!id){location.replace("/MOWE/projects/");return;}const {data:project,error:pe}=await client.from("projects").select("id,name,description").eq("id",id).eq("owner_id",data.session.user.id).single();if(pe||!project){document.body.innerHTML="<main style='font:14px sans-serif;padding:48px;color:#18243c'>프로젝트를 찾을 수 없거나 접근 권한이 없습니다. <a href='/MOWE/projects/'>내 프로젝트로 돌아가기</a></main>";return;}const [{data:file},{data:ent}]=await Promise.all([client.from("project_files").select("content").eq("project_id",id).eq("path","project.json").maybeSingle(),client.from("account_entitlements").select("*").eq("user_id",data.session.user.id).maybeSingle()]);let projectData=null;try{projectData=file?.content?JSON.parse(file.content):null}catch(e){console.error(e)}window.MOWEON_BOOTSTRAP={client,user:data.session.user,project,projectData,entitlements:ent||{plan:"free",is_owner:false,project_limit:5,directory_limit:150,extra_directories:0}};const script=document.createElement("script");script.src="./editor.js";document.body.appendChild(script);})();
+</script></body></html>
