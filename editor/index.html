@@ -60,5 +60,28 @@
 <button data-palette-action="device-desktop"><span>▭</span><b>데스크톱 미리보기</b><small>1440px</small></button>
 </div><div class="palette-footer"><span>↑↓ 이동은 검색 결과에서 · Enter 실행</span><span><kbd>Ctrl</kbd> + <kbd>K</kbd></span></div></section></div>\n<div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script><script>
-(async()=>{const client=window.supabase.createClient("https://permicimpggvjvshyvvs.supabase.co","sb_publishable_wSYUG0MLueMRaNukOtr35g_bqEk_0Sp");const {data,error}=await client.auth.getSession();if(error||!data.session){location.replace("/MOWE/signin/");return;}const id=new URLSearchParams(location.search).get("id");if(!id){location.replace("/MOWE/projects/");return;}const {data:project,error:pe}=await client.from("projects").select("id,name,description").eq("id",id).eq("owner_id",data.session.user.id).single();if(pe||!project){document.body.innerHTML="<main style='font:14px sans-serif;padding:48px;color:#18243c'>프로젝트를 찾을 수 없거나 접근 권한이 없습니다. <a href='/MOWE/projects/'>내 프로젝트로 돌아가기</a></main>";return;}const [{data:file},{data:ent}]=await Promise.all([client.from("project_files").select("content").eq("project_id",id).eq("path","project.json").maybeSingle(),client.from("account_entitlements").select("*").eq("user_id",data.session.user.id).maybeSingle()]);let projectData=null;try{projectData=file?.content?JSON.parse(file.content):null}catch(e){console.error(e)}window.MOWEON_BOOTSTRAP={client,user:data.session.user,project,projectData,entitlements:ent||{plan:"free",is_owner:false,project_limit:5,directory_limit:150,extra_directories:0}};const script=document.createElement("script");script.src="./editor.js";document.body.appendChild(script);})();
+(async()=>{
+const showLoadError=(title,detail)=>{document.body.innerHTML='';const wrap=document.createElement('main');wrap.style.cssText='max-width:680px;margin:10vh auto;padding:36px 28px;font:15px/1.7 Pretendard,Arial,sans-serif;color:#17233f;background:#fff;border:1px solid #e5eaf2;border-radius:18px;box-shadow:0 18px 60px rgba(24,44,82,.08)';const h=document.createElement('h2');h.textContent=title;h.style.cssText='margin:0 0 12px;font-size:22px';const p=document.createElement('p');p.textContent=detail;p.style.cssText='white-space:pre-wrap;color:#68758b;margin:0 0 22px';const a=document.createElement('a');a.href='/MOWE/projects/';a.textContent='내 프로젝트로 돌아가기';a.style.cssText='display:inline-block;padding:10px 16px;background:#3867e8;color:white;border-radius:9px;text-decoration:none;font-weight:700';wrap.append(h,p,a);document.body.append(wrap);};
+try{
+if(!window.supabase?.createClient){showLoadError('데이터 연결 도구를 불러오지 못했어요','Supabase 라이브러리 로드에 실패했습니다. 페이지를 새로고침하거나 잠시 후 다시 시도해 주세요.');return;}
+const client=window.supabase.createClient("https://permicimpggvjvshyvvs.supabase.co","sb_publishable_wSYUG0MLueMRaNukOtr35g_bqEk_0Sp");
+const {data,error:sessionError}=await client.auth.getSession();
+if(sessionError){showLoadError('로그인 세션을 확인하지 못했어요',sessionError.message);return;}
+if(!data.session){location.replace('/MOWE/signin/');return;}
+const user=data.session.user,id=new URLSearchParams(location.search).get("id");
+if(!id){location.replace('/MOWE/projects/');return;}
+const {data:project,error:projectError}=await client.from("projects").select("id,name,description").eq("id",id).eq("owner_id",user.id).single();
+if(projectError||!project){showLoadError('프로젝트 정보를 불러오지 못했어요',projectError?projectError.message+' (코드: '+(projectError.code||'없음')+')':'프로젝트가 없거나 현재 계정에 접근 권한이 없습니다.');return;}
+const [fileResult,entResult]=await Promise.all([
+client.from("project_files").select("content").eq("project_id",id).eq("owner_id",user.id).eq("path","project.json").maybeSingle(),
+client.from("account_entitlements").select("*").eq("user_id",user.id).maybeSingle()
+]);
+if(fileResult.error){const e=fileResult.error;showLoadError('프로젝트 데이터를 데이터베이스에서 읽지 못했어요',e.message+'\n코드: '+(e.code||'없음')+(e.details?'\n상세: '+e.details:'')+(e.hint?'\n힌트: '+e.hint:''));return;}
+if(!fileResult.data?.content){showLoadError('프로젝트 데이터 파일이 없어요','데이터베이스에서 project.json 파일을 찾지 못했습니다. 데이터를 덮어쓰지 않도록 편집기 실행을 중단했습니다.');return;}
+let projectData;
+try{projectData=JSON.parse(fileResult.data.content);}catch(e){showLoadError('프로젝트 데이터 형식이 손상되었어요','저장된 project.json을 해석하지 못했습니다: '+e.message);return;}
+window.MOWEON_BOOTSTRAP={client,user,project,projectData,entitlements:entResult.data||{plan:"free",is_owner:false,project_limit:5,directory_limit:150,extra_directories:0},dataLoaded:true};
+const script=document.createElement("script");script.src="./editor.js";script.onerror=()=>showLoadError('편집기를 불러오지 못했어요','데이터는 읽었지만 editor.js 파일 로드에 실패했습니다.');document.body.appendChild(script);
+}catch(e){console.error(e);showLoadError('프로젝트를 불러오는 중 오류가 발생했어요',e?.message||String(e));}
+})();
 </script><input type="file" id="backupImportInput" accept=".json,.moweon.json,application/json" hidden></body></html>
