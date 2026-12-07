@@ -82,7 +82,7 @@ if(!fileResult.data?.content){showLoadError('프로젝트 데이터 파일이 �
 let projectData;
 try{projectData=JSON.parse(fileResult.data.content);}catch(e){showLoadError('프로젝트 데이터 형식이 손상되었어요','저장된 project.json을 해석하지 못했습니다: '+e.message);return;}
 window.MOWEON_BOOTSTRAP={client,user,project,projectData,entitlements:entResult.data||{plan:"free",is_owner:false,project_limit:5,directory_limit:150,extra_directories:0},dataLoaded:true};
-const script=document.createElement("script");script.src="./editor.js?v=20261207-2";script.onerror=()=>showLoadError('편집기를 불러오지 못했어요','데이터는 읽었지만 editor.js 파일 로드에 실패했습니다.');document.body.appendChild(script);
+const script=document.createElement("script");script.src="./editor.js?v=20261207-3";script.onerror=()=>showLoadError('편집기를 불러오지 못했어요','데이터는 읽었지만 editor.js 파일 로드에 실패했습니다.');document.body.appendChild(script);
 }catch(e){console.error(e);showLoadError('프로젝트를 불러오는 중 오류가 발생했어요',e?.message||String(e));}
 })();
 </script><input type="file" id="backupImportInput" accept=".json,.moweon.json,application/json" hidden></body></html>
